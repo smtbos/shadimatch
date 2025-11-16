@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\Profiles\Pages;
 
 use App\Filament\Resources\Profiles\ProfileResource;
-use App\Models\Profile;
+use App\Filament\Resources\Profiles\Widgets\OppositeGenderProfilesWidget;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Pages\ViewRecord;
@@ -29,5 +29,12 @@ class ViewProfile extends ViewRecord
                 TextInput::make('last_name')
                     ->disabled(),
             ]);
+    }
+
+    protected function getFooterWidgets(): array
+    {
+        return [
+            OppositeGenderProfilesWidget::class,
+        ];  
     }
 }

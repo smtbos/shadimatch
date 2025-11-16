@@ -22,6 +22,8 @@ class Profile extends Model
         'maternal',
         'rasi_id',
         'nakshatra_id',
+        'nadi_id',
+        'is_manglik',
     ];
 
     public function rashi()
@@ -32,5 +34,10 @@ class Profile extends Model
     public function nakshtra()
     {
         return $this->belongsTo(Nakshtra::class);
+    }
+
+    public function nadi()
+    {
+        return $this->belongsTo(Nadi::class);
     }
 }

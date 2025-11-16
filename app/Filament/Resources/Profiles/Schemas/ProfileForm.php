@@ -46,6 +46,12 @@ class ProfileForm
                 Select::make('nakshtra_id')
                     ->relationship('nakshtra', 'name')
                     ->default(null),
+                Select::make('nadi_id')
+                    ->relationship('nadi', 'name')
+                    ->default(null),
+                Select::make('is_manglik')
+                    ->options([1 => 'Yes', 0 => 'No'])
+                    ->default(null),
             ]);
     }
 }

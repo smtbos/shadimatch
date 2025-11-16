@@ -34,6 +34,8 @@ return new class extends Migration
 
             $table->foreignId('rashi_id')->nullable()->constrained('rashis');
             $table->foreignId('nakshtra_id')->nullable()->constrained('nakshtras');
+            $table->foreignId('nadi_id')->nullable()->constrained('nadis');
+            $table->boolean('is_manglik')->nullable();
 
             $table->timestamps();
         });
