@@ -24,6 +24,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RashiSeeder::class,
             NakshtraSeeder::class,
+            GunSeeder::class,
+            NadiSeeder::class,
+            StatusSeeder::class,
         ]);
     }
 }

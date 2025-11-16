@@ -29,6 +29,10 @@ return new class extends Migration
 
             $table->string('father')->nullable();
             $table->string('mother')->nullable();
+            $table->string('father_occupation')->nullable();
+            $table->string('mother_occupation')->nullable();
+            $table->string('father_contact')->nullable();
+            $table->string('mother_contact')->nullable();
 
             $table->string('maternal')->nullable();
 
@@ -36,6 +40,15 @@ return new class extends Migration
             $table->foreignId('nakshtra_id')->nullable()->constrained('nakshtras');
             $table->foreignId('nadi_id')->nullable()->constrained('nadis');
             $table->boolean('is_manglik')->nullable();
+
+            $table->float('height_feet')->nullable()->comment('Height in feet');
+            $table->float('height_inches')->nullable()->comment('Height in inches, max 11');
+            $table->float('weight')->nullable()->comment('Weight in kg');
+
+            $table->string('education')->nullable();
+            $table->string('occupation')->nullable();
+
+            $table->foreignId('status_id')->nullable()->constrained('statuses');
 
             $table->timestamps();
         });

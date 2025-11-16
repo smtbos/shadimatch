@@ -19,11 +19,21 @@ class Profile extends Model
         'address',
         'father',
         'mother',
+        'father_occupation',
+        'mother_occupation',
+        'father_contact',
+        'mother_contact',
         'maternal',
         'rasi_id',
         'nakshatra_id',
         'nadi_id',
         'is_manglik',
+        'height_feet',
+        'height_inches',
+        'weight',
+        'education',
+        'occupation',
+        'status_id',
     ];
 
     public function rashi()
@@ -39,5 +49,15 @@ class Profile extends Model
     public function nadi()
     {
         return $this->belongsTo(Nadi::class);
+    }
+
+    public function status()
+    {
+        return $this->belongsTo(Status::class);
+    }
+
+    public function siblings()
+    {
+        return $this->hasMany(ProfileSibling::class);
     }
 }

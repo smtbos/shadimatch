@@ -38,6 +38,14 @@ class ProfileForm
                     ->default(null),
                 TextInput::make('mother')
                     ->default(null),
+                TextInput::make('father_occupation')
+                    ->default(null),
+                TextInput::make('mother_occupation')
+                    ->default(null),
+                TextInput::make('father_contact')
+                    ->default(null),
+                TextInput::make('mother_contact')
+                    ->default(null),
                 TextInput::make('maternal')
                     ->default(null),
                 Select::make('rashi_id')
@@ -51,6 +59,22 @@ class ProfileForm
                     ->default(null),
                 Select::make('is_manglik')
                     ->options([1 => 'Yes', 0 => 'No'])
+                    ->default(null),
+                TextInput::make('height_feet')
+                    ->numeric()
+                    ->default(null),
+                TextInput::make('height_inches')
+                    ->numeric()
+                    ->default(null),
+                TextInput::make('weight')
+                    ->numeric()
+                    ->default(null),
+                TextInput::make('education')
+                    ->default(null),
+                TextInput::make('occupation')
+                    ->default(null),
+                Select::make('status_id')
+                    ->relationship('status', 'name')
                     ->default(null),
             ]);
     }
